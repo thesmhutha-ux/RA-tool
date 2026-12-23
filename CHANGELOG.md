@@ -10,6 +10,7 @@ Newest first. `OT_HTML.html` is always the latest version.
 ## App versions
 | Version | Date | Change | File |
 |---|---|---|---|
+| V33 | 2026-12-23 | Fix asset search; add page titles; fit asset and report tables on screen; fix phone header | [Open](versions/RA-tool_V33_search-fix-page-titles-tables-that-fit-phone-header.html) |
 | V32 | 2026-12-23 | Zones & Conduits: zoom and pan canvas | [Open](versions/RA-tool_V32_zones-conduits-zoom-and-pan-canvas.html) |
 | V31 | 2026-12-23 | Zones & Conduits: enterprise workbench | [Open](versions/RA-tool_V31_zones-conduits-enterprise-workbench.html) |
 | V30 | 2026-12-23 | Zones & Conduits: card-style diagram | [Open](versions/RA-tool_V30_zones-conduits-card-style-diagram.html) |
