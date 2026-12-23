@@ -10,6 +10,7 @@ Newest first. `OT_HTML.html` is always the latest version.
 ## App versions
 | Version | Date | Change | File |
 |---|---|---|---|
+| V35 | 2026-12-23 | Whole app reworked, same approval flow. Dashboard opens with what needs attention; Asset Repository gets filters, sorting and CSV export; Reports get status tabs, a Waiting for you list, progress steps and saved-as-you-go decisions; new global search (Ctrl K), alerts panel, unsaved-changes checks, phone layouts and an offline font | [Open](versions/RA-tool_V35_full-ui-and-function-upgrade.html) |
 | V34 | 2026-12-23 | Fix reports not reaching Reviewer and Approver; alerts go to the right person; resubmitted reports start a clean review; PDF shows decisions | [Open](versions/RA-tool_V34_report-flow-fix-reviewer-approver-alerts-pdf.html) |
 | V33 | 2026-12-23 | Fix asset search; add page titles; fit asset and report tables on screen; fix phone header | [Open](versions/RA-tool_V33_search-fix-page-titles-tables-that-fit-phone-header.html) |
 | V32 | 2026-12-23 | Zones & Conduits: zoom and pan canvas | [Open](versions/RA-tool_V32_zones-conduits-zoom-and-pan-canvas.html) |
