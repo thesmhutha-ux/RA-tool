@@ -10,6 +10,7 @@ Newest first. `OT_HTML.html` is always the latest version.
 ## App versions
 | Version | Date | Change | File |
 |---|---|---|---|
+| V36 | 2026-12-23 | Honeywell-style design system is now the default, with a dropdown to switch to IBM Carbon, Material 3 or Fluent 2, and light and dark mode for each. Every component, icon, font, chart and PDF follows the chosen system. Also fixes saved reports sometimes disappearing after a reload when the file is opened from disk, and a wrong next version number when regenerating the demo report | [Open](versions/RA-tool_V36_honeywell-design-system-switcher-light-dark.html) |
 | V35 | 2026-12-23 | Whole app reworked, same approval flow. Dashboard opens with what needs attention; Asset Repository gets filters, sorting and CSV export; Reports get status tabs, a Waiting for you list, progress steps and saved-as-you-go decisions; new global search (Ctrl K), alerts panel, unsaved-changes checks, phone layouts and an offline font | [Open](versions/RA-tool_V35_full-ui-and-function-upgrade.html) |
 | V34 | 2026-12-23 | Fix reports not reaching Reviewer and Approver; alerts go to the right person; resubmitted reports start a clean review; PDF shows decisions | [Open](versions/RA-tool_V34_report-flow-fix-reviewer-approver-alerts-pdf.html) |
 | V33 | 2026-12-23 | Fix asset search; add page titles; fit asset and report tables on screen; fix phone header | [Open](versions/RA-tool_V33_search-fix-page-titles-tables-that-fit-phone-header.html) |
