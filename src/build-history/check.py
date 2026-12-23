@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", args=["--no-sandbox"])
+    pg = b.new_page(viewport={"width":1400,"height":900})
+    errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto("file:///home/claude/out/OT_HTML_2.html")
+    pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(600)
+    print("generate buttons on dashboard:", pg.locator("text=Generate Report").count())
+    pg.click("[data-nav=reports]"); pg.wait_for_timeout(400)
+    print("report rows:", pg.locator("tbody tr").count(), "| text:", pg.locator("tbody tr").first.inner_text()[:120].replace("\n"," | "))
+    print("generate on reports page:", pg.locator("text=Generate Report").count())
+    pg.locator("tbody tr button.link").first.click(); pg.wait_for_timeout(500)
+    pg.click("[data-rtab=Versions]"); pg.wait_for_timeout(400)
+    print("version buttons:", [t.strip()[:12] for t in pg.locator(".verItem").all_inner_texts()])
+    print("generated line:", pg.locator(".verdetail").inner_text()[:260].replace("\n"," | "))
+    print("errors:", errs)
+    b.close()

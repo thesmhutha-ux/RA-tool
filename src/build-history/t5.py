@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",args=["--no-sandbox"])
+    pg=b.new_page(viewport={"width":1440,"height":1100}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.route("**/fonts.googleapis.com/**",lambda r:r.abort())
+    pg.goto("file:///home/claude/out/OT_HTML_5.html"); pg.wait_for_timeout(500)
+    pg.click("[data-nav=zones]"); pg.wait_for_timeout(900); pg.screenshot(path="e1.png")
+    pg.click('[data-zone=ctl]'); pg.click("#pn"); pg.wait_for_timeout(300); pg.screenshot(path="e2.png")
+    pg.locator("[data-open]").first.click(); pg.wait_for_timeout(300); pg.click("[data-back]"); pg.wait_for_timeout(300)
+    pg.click('[data-only="1"]'); print("rows",pg.locator(".zreg tbody tr").count())
+    pg.locator('.zreg [data-link="4"]').click(); print(pg.inner_text("#insp header"))
+    with pg.expect_download() as d: pg.click("#zexp")
+    print(d.value.suggested_filename)
+    pg.fill("#zq","AST-00008"); pg.press("#zq","Enter"); print(pg.inner_text("#insp header"))
+    pg.click("#zin"); pg.select_option("#zsite","S3"); print("S3 rows",pg.locator(".zreg tbody tr").count())
+    pg.set_viewport_size({"width":390,"height":844}); pg.wait_for_timeout(300); print("overflow",pg.evaluate("document.querySelector('.content').scrollWidth>390"))
+    print("errors",errs); b.close()

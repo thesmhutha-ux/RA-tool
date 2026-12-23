@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",args=["--no-sandbox"])
+    pg=b.new_page(viewport={"width":1440,"height":1000}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.route("**/fonts.googleapis.com/**",lambda r:r.abort())
+    pg.goto("file:///home/claude/out/OT_HTML_4.html"); pg.wait_for_timeout(500)
+    pg.click("[data-nav=zones]"); pg.wait_for_timeout(1200); pg.screenshot(path="f1.png",full_page=True)
+    pg.click('[data-link="4"]'); pg.wait_for_timeout(500); pg.screenshot(path="f2.png"); pg.keyboard.press("Escape")
+    pg.click('[data-zone="ctl"]'); pg.wait_for_timeout(400); print(pg.inner_text("#side2")[:100].replace("\n"," | "))
+    pg.click("#pn"); pg.locator("[data-open]").first.click(); pg.wait_for_timeout(400); pg.click("[data-back]"); pg.wait_for_timeout(500)
+    a=pg.locator('[data-node=dmz]').get_attribute("style"); pg.focus('[data-grip=dmz]'); pg.keyboard.press("ArrowRight"); print("moved",a!=pg.locator('[data-node=dmz]').get_attribute("style"))
+    pg.click("#zprob"); pg.click("#zlist"); print("rows",pg.locator(".zlist tbody tr").count()); pg.click("#zlist")
+    pg.select_option("#zsite","S3"); pg.wait_for_timeout(300); print(pg.inner_text(".zhead p"))
+    pg.set_viewport_size({"width":390,"height":844}); pg.wait_for_timeout(500); pg.screenshot(path="f3.png")
+    print("errors",errs); b.close()

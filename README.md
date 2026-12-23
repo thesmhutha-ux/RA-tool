@@ -1,14 +1,21 @@
-# OT Risk Platform (prototype)
+# RA Tool
 
-Single-file prototype: `OT_HTML.html`. Open it in a browser. No build step.
+Prototype for OT cybersecurity asset management and assessment reporting. One self-contained HTML file with demo data stored in the browser.
 
-## Working on it
+## Run
+Open `OT_HTML.html` in a browser. Switch roles with the selector at the top right.
 
-- Edit `OT_HTML.html` in place.
-- Each change is a git commit, named `V<n>: <summary>`. Previous versions are kept in history.
-- To see an older version: `git show <commit>:OT_HTML.html > /tmp/old.html`.
-- To restore one: `git checkout <commit> -- OT_HTML.html`.
+## Contents
+| Path | What it is |
+|---|---|
+| `OT_HTML.html` | The application (latest version) |
+| `docs/` | Personas, use cases and error management (Excel); demo report |
+| `src/build-history/` | Scripts used to build earlier versions |
+| `CHANGELOG.md` | What changed in each version |
 
-## Version history
+## Managing changes
+1. Edit, then commit as `V<number>: <what changed>`.
+2. Add the same line to the top of `CHANGELOG.md` in that commit.
+3. To see an old version: `git log --oneline`, then `git show <id>:OT_HTML.html > old.html`.
 
-The commit history runs from V5 (the original upload) to the current version. Versions 6 to 27 are commits on `main`.
+Demo data, zone grouping and conduit statuses are sample values, not from a real plant.
